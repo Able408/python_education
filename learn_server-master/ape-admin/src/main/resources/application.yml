@@ -1,0 +1,61 @@
+system:
+  #  访问日志打印开关
+  requestLog: true
+server:
+  port: 8080
+  servlet:
+    # 应用的访问路径
+    context-path: /
+  tomcat:
+    # tomcat的URI编码
+    uri-encoding: UTF-8
+    # 连接数满后的排队数，默认为100
+    accept-count: 1000
+    threads:
+      # tomcat最大线程数，默认为200
+      max: 800
+      # Tomcat启动初始化的线程数，默认值10
+      min-spare: 100
+spring:
+  application:
+    name: 程序入口
+  # 服务模块
+  devtools:
+    restart:
+      # 热部署开关
+      enabled: true
+  profiles:
+    active: dev
+  #  修改上传文件大小限制
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+# myBatis-plus配置
+mybatis-plus:
+  global-config:
+    db-config:
+      id-type: ASSIGN_ID
+      table-underline: true
+      logic-delete-value: 1 # 逻辑已删除值(默认为 1)
+      logic-not-delete-value: 0 # 逻辑未删除值(默认为 0)
+  # 搜索指定包别名
+  typeAliasesPackage: com.ape.**.domain
+  # 配置mapper的扫描，找到所有的mapper.xml映射文件
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  # 加载全局的配置文件
+  configLocation: classpath:mybatis/mybatis-config.xml
+#日志配置
+logging:
+  file:
+    path: ./logs
+  config: classpath:logback-spring.xml
+
+# ===================================================================
+# JupyterHub 单点登录 (SSO) 配置
+# ===================================================================
+jupyterhub:
+  sso:
+    # 这个密钥的值，就是您在 kubectl 命令中 --from-literal=token='...' 所使用的那个值。
+    # 它必须和 JupyterHub 使用的密钥完全一样，才能成功验证签名。
+    secret-key: "48aca9513b9ba55f87b721c28f1d616199d9fc666826f6fd64097a601fa1392f"

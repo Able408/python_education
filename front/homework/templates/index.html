@@ -1,0 +1,110 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师代码批改系统</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="text-center">教师代码批改系统</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h4>批量上传学生作业</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <form action="{{ url_for('upload_files') }}" method="post" enctype="multipart/form-data">
+                                            <div class="mb-3">
+                                                <label for="files" class="form-label">选择学生Python文件 (.py)</label>
+                                                <input type="file" class="form-control" id="files" name="files" multiple accept=".py" required>
+                                                <small class="text-muted">可同时选择多个文件进行查重和运行</small>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100">上传并分析</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>在线代码测试</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label for="codeInput" class="form-label">输入Python代码</label>
+                                            <textarea class="form-control" id="codeInput" rows="6" placeholder="# 在此输入纯Python代码，中文注释应删除才可运行..."></textarea>
+                                        </div>
+                                        <button id="runCodeBtn" class="btn btn-success w-100">运行代码</button>
+                                        
+                                        <div class="mt-3" id="codeResultBox" style="display: none;">
+                                            <h5>运行结果:</h5>
+                                            <div class="border p-2 bg-light">
+                                                <pre id="codeOutput"></pre>
+                                            </div>
+                                            <div class="text-muted mt-2">
+                                                <small>执行时间: <span id="executionTime">0</span> 秒</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('runCodeBtn').addEventListener('click', function() {
+            const code = document.getElementById('codeInput').value;
+            const resultBox = document.getElementById('codeResultBox');
+            const outputElement = document.getElementById('codeOutput');
+            const timeElement = document.getElementById('executionTime');
+            
+            // 显示加载状态
+            resultBox.style.display = 'block';
+            outputElement.textContent = '运行中...';
+            
+            // 发送代码到后端执行
+            fetch('/api/run-code', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ code: code }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 显示结果
+                if (data.error) {
+                    outputElement.textContent = '错误:\n' + data.error;
+                    outputElement.classList.add('text-danger');
+                } else {
+                    outputElement.textContent = data.output || '(无输出)';
+                    outputElement.classList.remove('text-danger');
+                }
+                
+                // 显示执行时间
+                timeElement.textContent = data.execution_time;
+            })
+            .catch(error => {
+                outputElement.textContent = '请求错误: ' + error;
+                outputElement.classList.add('text-danger');
+            });
+        });
+    </script>
+</body>
+</html>

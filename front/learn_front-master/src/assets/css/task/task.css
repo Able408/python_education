@@ -1,0 +1,413 @@
+/* 现代化课程页面设计 */
+.task {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #333;
+    background-color: #f5f7fa;
+}
+
+.task-page-content {
+    width: 100%;
+    min-height: calc(100vh - 250px);
+    padding: 0 40px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* 页面头部 */
+.page-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 60px 0;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.title-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.page-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 0;
+    letter-spacing: 3px;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle-container {
+    position: relative;
+    margin-top: 5px;
+}
+
+.page-subtitle {
+    font-size: 18px;
+    opacity: 0.9;
+    margin: 0;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* 搜索区域 */
+.task-page-search {
+    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.search-title {
+    width: 100%;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search-title-left {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.search-title-left i {
+    margin-right: 10px;
+    color: #3b82f6;
+}
+
+.search-title-right {
+    display: flex;
+    gap: 10px;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.task-search-item {
+    display: flex;
+    align-items: center;
+    width: calc(50% - 8px);
+    margin-bottom: 15px;
+}
+
+.search-label {
+    min-width: 80px;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.search-input {
+    flex: 1;
+}
+
+.search-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.task-category-filter {
+    width: 100%;
+    display: flex;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.category-label {
+    min-width: 80px;
+    color: #4b5563;
+    font-weight: 500;
+    padding-top: 4px;
+}
+
+.category-tags {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.task-search-type {
+    padding: 4px 12px;
+    background-color: #f3f4f6;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #4b5563;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.task-search-type:hover {
+    background-color: #e5e7eb;
+    color: #1e3a8a;
+}
+
+.task-search-type.active {
+    background-color: #3b82f6;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.2);
+}
+
+/* 课程列表标题 */
+.task-font {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 5px;
+}
+
+.task-font span {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.task-font small {
+    margin-left: 10px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* 课程列表 */
+.task-page-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.empty-placeholder {
+    width: 100%;
+    padding: 50px 0;
+    text-align: center;
+    color: #9ca3af;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    border: 1px dashed #d1d5db;
+    grid-column: 1 / -1;
+}
+
+.empty-placeholder i {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.task-page-item {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 320px;
+}
+
+.task-page-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.task-page-image {
+    width: 100%;
+    height: 160px;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-page-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.task-page-item:hover .task-page-image img {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5) 100%);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.task-page-item:hover .image-overlay {
+    opacity: 1;
+}
+
+.task-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-page-name {
+    padding: 15px 20px;
+    flex: 1;
+}
+
+.task-page-name-one {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.task-page-name-two {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 42px;
+}
+
+.task-page-user {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-top: 1px solid #f3f4f6;
+    background-color: #f9fafb;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.teacher-info, .student-info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-page-actions {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* 分页 */
+.task-page-fenye {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 1200px) {
+    .task-page-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .task-page-content {
+        padding: 0 30px 50px;
+    }
+    
+    .task-page-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .task-page-content {
+        padding: 0 20px 40px;
+    }
+    
+    .task-search-item {
+        width: 100%;
+    }
+    
+    .page-header {
+        padding: 40px 0;
+    }
+    
+    .page-title {
+        font-size: 36px;
+    }
+    
+    .page-subtitle {
+        font-size: 16px;
+    }
+    
+    .search-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .search-title-right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .task-page-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .task-page-content {
+        padding: 0 15px 30px;
+    }
+    
+    .page-title {
+        font-size: 30px;
+    }
+    
+    .page-subtitle {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+    
+    .search-title-right button {
+        padding: 7px 12px;
+    }
+}
